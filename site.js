@@ -1,0 +1,5 @@
+(function(){var o=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add('v');o.unobserve(x.target)}})},{threshold:.1});document.querySelectorAll('.reveal').forEach(function(el){o.observe(el)});
+var f=document.getElementById('lojista');if(f){f.addEventListener('submit',function(ev){ev.preventDefault();var d=new FormData(f);var n=(d.get('nome')||'').toString().trim(),l=(d.get('loja')||'').toString().trim(),c=(d.get('cidade')||'').toString().trim(),w=(d.get('whats')||'').toString().trim(),t=(d.get('tipo')||'').toString();
+if(!n||!l||!c||!w){alert('Preencha todos os campos.');return}
+var m='Olá! Vim pelo site da 5G Eletrônicos e gostaria de informações sobre o atacado.\nNome: '+n+'\nLoja: '+l+'\nCidade: '+c+'\nWhatsApp: '+w+'\nTipo de negócio: '+t;
+window.open('https://wa.me/'+f.dataset.wa+'?text='+encodeURIComponent(m),'_blank','noopener')})}})();
